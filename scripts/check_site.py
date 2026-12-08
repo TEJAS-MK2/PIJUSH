@@ -16,9 +16,22 @@ class SiteParser(HTMLParser):
         self.fragments = []
         self.has_main = False
         self.has_title = False
+        self.has_viewport = False
+        self.has_theme_color = False
+        self.has_color_scheme = False
+        self.external_links_without_rel = []
+        self.language = None
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "html":
+            self.language = attrs.get("lang")
+        if tag == "meta" and attrs.get("name") == "viewport":
+            self.has_viewport = True
+        if tag == "meta" and attrs.get("name") == "theme-color":
+            self.has_theme_color = True
+        if tag == "meta" and attrs.get("name") == "color-scheme":
+            self.has_color_scheme = True
         if tag == "main":
             self.has_main = True
         if tag == "title":
@@ -28,6 +41,10 @@ class SiteParser(HTMLParser):
             if value in self.ids:
                 self.duplicates.append(value)
             self.ids.add(value)
+        if tag == "a" and attrs.get("target") == "_blank":
+            rel = set((attrs.get("rel") or "").lower().split())
+            if not {"noopener", "noreferrer"}.issubset(rel):
+                self.external_links_without_rel.append(attrs.get("href", "(unknown link)"))
         if tag == "img" and "alt" not in attrs:
             self.images_without_alt.append(attrs.get("src", "(unknown image)"))
         if tag == "a" and attrs.get("href", "").startswith("#"):
@@ -56,7 +73,7 @@ for file in HTML_FILES:
         if target and not (ROOT / target).exists():
             errors.append(f"{file.name}: missing local asset: {target}")
 
-for required in ("index.html", "styles.css", "script.js", "assets/calculator-cover.svg", "assets/kolkata-cover.svg", "assets/animation-cover.svg"):
+for required in ("index.html", "styles.css", "script.js", "404.html", "robots.txt", "sitemap.xml", "assets/calculator-cover.svg", "assets/kolkata-cover.svg", "assets/animation-cover.svg"):
     if not (ROOT / required).is_file():
         errors.append(f"{required}: missing")
 
@@ -64,4 +81,4 @@ if errors:
     print("\n".join(f"FAIL: {item}" for item in errors))
     sys.exit(1)
 
-print("PASS: page titles, landmarks, unique IDs, in-page links, image alt text and local assets")
+print("PASS: document metadata, landmarks, unique IDs, in-page links, image alt text, safe external links and local assets")

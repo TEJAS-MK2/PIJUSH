@@ -38,7 +38,9 @@ The GitHub Actions workflow runs these checks on pull requests and deploys the s
 - Responsive layouts for desktop, tablet and mobile.
 - Keyboard-operable navigation and visible focus styles.
 - Reduced-motion preferences are respected.
-- Project cover illustrations are local SVG assets.
+- Project cover illustrations use a coordinated ink-blue, cobalt and ivory palette.
+- Browser theme metadata matches the light editorial colour system.
+- A sitemap and robots.txt are published for search discovery.
 - No fabricated GitHub activity, statistics or testimonials.
 
 ## Contact
