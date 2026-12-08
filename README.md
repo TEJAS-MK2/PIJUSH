@@ -2,17 +2,17 @@
 
 Personal website for **Pijush Chakraborty — Student Developer**.
 
-A lightweight, responsive static portfolio built with semantic HTML, modern CSS and vanilla JavaScript. Designed with an editorial visual direction and deployed to GitHub Pages.
+An editorial-style portfolio built with semantic HTML, responsive CSS and vanilla JavaScript. The site is intentionally lightweight: no framework, build step, external component library or client-side tracking.
 
 ## Live website
 
 https://tejas-mk2.github.io/PIJUSH/
 
-## Featured work
+## Selected work
 
-- [Modern Calculator](https://github.com/TEJAS-MK2/Calculator) — multi-language calculation engines and browser application.
-- [Kolkata Puja Guide](https://github.com/TEJAS-MK2/KOLKATA) — mobile-first Durga Puja guide and pandal explorer.
-- [ANIMATION](https://github.com/TEJAS-MK2/ANIMATION) — lightweight UI motion library and component collection.
+- [Modern Calculator](https://github.com/TEJAS-MK2/Calculator) — browser calculator and reusable calculation engines across multiple languages.
+- [Kolkata Puja Guide](https://github.com/TEJAS-MK2/KOLKATA) — mobile-first Durga Puja explorer with neighbourhood discovery, verified map pins and route planning.
+- [ANIMATION](https://github.com/TEJAS-MK2/ANIMATION) — accessible UI motion library with reusable components, page blocks, templates and framework recipes.
 
 ## Local preview
 
@@ -24,16 +24,22 @@ python3 -m http.server 4173
 
 Open http://127.0.0.1:4173/ in a browser.
 
-## Checks
+## Quality checks
 
 ```bash
 node --check script.js
 python3 scripts/check_site.py
 ```
 
-## Deployment
+The GitHub Actions workflow runs these checks on pull requests and deploys the site to GitHub Pages after validation on `main`.
 
-Every push to `main` triggers the GitHub Pages workflow. The workflow checks the static source before publishing the repository root.
+## Design and accessibility
+
+- Responsive layouts for desktop, tablet and mobile.
+- Keyboard-operable navigation and visible focus styles.
+- Reduced-motion preferences are respected.
+- Project cover illustrations are local SVG assets.
+- No fabricated GitHub activity, statistics or testimonials.
 
 ## Contact
 
