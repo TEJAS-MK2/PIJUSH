@@ -32,7 +32,7 @@ class SiteParser(HTMLParser):
             self.images_without_alt.append(attrs.get("src", "(unknown image)"))
         if tag == "a" and attrs.get("href", "").startswith("#"):
             self.fragments.append(attrs["href"][1:])
-        if (tag in ("a", "link", "script") and "href" in attrs) or (tag == "script" and "src" in attrs):
+        if (tag in ("a", "link", "script") and "href" in attrs) or (tag == "script" and "src" in attrs) or (tag == "img" and "src" in attrs):
             value = attrs.get("href") or attrs.get("src", "")
             if value and not re.match(r"^(?:[a-z]+:|#|//|data:)", value, re.I):
                 self.local_targets.append(value.split("#", 1)[0].split("?", 1)[0])
@@ -56,7 +56,7 @@ for file in HTML_FILES:
         if target and not (ROOT / target).exists():
             errors.append(f"{file.name}: missing local asset: {target}")
 
-for required in ("index.html", "styles.css", "script.js"):
+for required in ("index.html", "styles.css", "script.js", "assets/calculator-cover.svg", "assets/kolkata-cover.svg", "assets/animation-cover.svg"):
     if not (ROOT / required).is_file():
         errors.append(f"{required}: missing")
 
