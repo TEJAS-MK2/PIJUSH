@@ -67,9 +67,13 @@ for required in ("index.html", "styles.css", "404.html", "robots.txt", "sitemap.
         errors.append(f"{required}: missing")
 
 html = (ROOT / "index.html").read_text(encoding="utf-8")
-for required_text in ('class="index-grid"', "Building", "Projects", "Writing", "Now", "mailto:"):
+for required_text in ('class="index-grid"', "Building", "Writing", "Now", "mailto:"):
     if required_text not in html:
         errors.append(f"index.html: missing Paco-style content element: {required_text}")
+if re.search(r"<h2[^>]*>\s*Projects\s*</h2>", html, re.I):
+    errors.append("index.html: Projects section should be removed")
+if html.count('class="index-column"') != 2:
+    errors.append("index.html: expected exactly two index columns (Building and Writing)")
 for removed in ("script.js", "assets"):
     if (ROOT / removed).exists():
         errors.append(f"obsolete asset remains: {removed}")
@@ -78,4 +82,4 @@ if errors:
     print("\n".join(f"FAIL: {item}" for item in errors))
     sys.exit(1)
 
-print("PASS: document metadata, landmarks, links, responsive text index, accessibility and obsolete-asset checks")
+print("PASS: document metadata, landmarks, links, two-column index, accessibility and obsolete-asset checks")

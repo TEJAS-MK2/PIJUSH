@@ -65,8 +65,8 @@ a:hover {
 }
 .index-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 27px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 42px;
   margin-top: 54px;
 }
 .index-column h2, .now h2 {
@@ -89,9 +89,7 @@ a:hover {
   line-height: 1.55;
 }
 .index-column a { text-decoration-thickness: 1px; }
-.now {
-  margin-top: 55px;
-}
+.now { margin-top: 55px; }
 .now h2 { margin-bottom: 10px; }
 .now p {
   max-width: 610px;
@@ -125,22 +123,8 @@ a:focus-visible {
     padding-top: 67px;
   }
   .index-grid {
-    display: flex;
     gap: 30px;
-    margin-right: -20px;
-    padding: 0 20px 12px 0;
-    overflow-x: auto;
-    overscroll-behavior-inline: contain;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
-    mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
-  }
-  .index-grid::-webkit-scrollbar { display: none; }
-  .index-column {
-    flex: 0 0 72%;
-    min-width: 0;
-    scroll-snap-align: start;
+    margin-top: 42px;
   }
   .index-column p { font-size: 13px; }
   .now { margin-top: 42px; }
