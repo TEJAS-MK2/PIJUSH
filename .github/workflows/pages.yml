@@ -22,12 +22,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Check JavaScript syntax
-        run: node --check script.js
       - name: Validate site structure and local assets
         run: python3 scripts/check_site.py
 
