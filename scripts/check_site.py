@@ -8,6 +8,7 @@ HTML_FILES = [
     ROOT / "index.html",
     ROOT / "404.html",
     ROOT / "writing" / "ai-before-2030.html",
+    ROOT / "writing" / "thinking-for-ourselves.html",
 ]
 
 class SiteParser(HTMLParser):
@@ -79,6 +80,7 @@ for required_text in (
     "Writing",
     "Now",
     'href="./writing/ai-before-2030.html"',
+    'href="./writing/thinking-for-ourselves.html"',
     "mailto:",
 ):
     if required_text not in homepage:
@@ -87,22 +89,46 @@ if homepage.count('class="index-column"') != 2:
     errors.append("index.html: expected exactly two index columns")
 if re.search(r"<h2[^>]*>\s*Projects\s*</h2>", homepage, re.I):
     errors.append("index.html: Projects section should be removed")
-if homepage.count('href="./writing/ai-before-2030.html"') != 1:
-    errors.append("index.html: expected exactly one Writing article link")
+if homepage.count('href="./writing/') != 2:
+    errors.append("index.html: expected exactly two Writing article links")
 
-essay = (ROOT / "writing" / "ai-before-2030.html").read_text(encoding="utf-8")
-for required_text in (
-    "Will AI end the world before 2030",
-    "International AI Safety Report 2026",
-    "Expert Survey on Progress in AI",
-    "AI Security Institute",
-    "2026 AI Index",
-    "Research checked 9 December 2026",
+essay_markers = {
+    "writing/ai-before-2030.html": (
+        "Will AI end the world before 2030",
+        "International AI Safety Report 2026",
+        "Expert Survey on Progress in AI",
+        "AI Security Institute",
+        "2026 AI Index",
+        "Research checked 9 December 2026",
+    ),
+    "writing/thinking-for-ourselves.html": (
+        "Are we still thinking for ourselves",
+        "Generative AI without guardrails can harm learning",
+        "The Impact of Generative AI on Critical Thinking",
+        "AI tutoring outperforms in-class active learning",
+        "UNESCO",
+        "Research checked 9 December 2026",
+    ),
+}
+for relative, markers in essay_markers.items():
+    path = ROOT / relative
+    if not path.is_file():
+        continue
+    essay = path.read_text(encoding="utf-8")
+    for marker in markers:
+        if marker not in essay:
+            errors.append(f"{relative}: missing source/content marker: {marker}")
+    if essay.count('target="_blank"') != essay.count('rel="noopener noreferrer"'):
+        errors.append(f"{relative}: external links should use safe target attributes")
+
+sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+for url in (
+    "https://tejas-mk2.github.io/PIJUSH/",
+    "https://tejas-mk2.github.io/PIJUSH/writing/ai-before-2030.html",
+    "https://tejas-mk2.github.io/PIJUSH/writing/thinking-for-ourselves.html",
 ):
-    if required_text not in essay:
-        errors.append(f"writing/ai-before-2030.html: missing source/content marker: {required_text}")
-if essay.count('target="_blank"') != essay.count('rel="noopener noreferrer"'):
-    errors.append("writing/ai-before-2030.html: external links should use safe target attributes")
+    if url not in sitemap:
+        errors.append(f"sitemap.xml: missing URL: {url}")
 
 for removed in ("script.js", "assets"):
     if (ROOT / removed).exists():
@@ -112,4 +138,4 @@ if errors:
     print("\n".join(f"FAIL: {item}" for item in errors))
     sys.exit(1)
 
-print("PASS: homepage, essay, metadata, links, source references, landmarks, accessibility and obsolete-asset checks")
+print("PASS: homepage, essays, metadata, links, source references, sitemap, landmarks, accessibility and obsolete-asset checks")

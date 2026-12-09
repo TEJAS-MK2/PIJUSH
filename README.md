@@ -10,7 +10,10 @@ https://tejas-mk2.github.io/PIJUSH/
 
 ## Writing
 
-- [Will AI end the world before 2030?](https://tejas-mk2.github.io/PIJUSH/writing/ai-before-2030.html) — a research-backed essay about AI risks, expert estimates and what can responsibly be said about the 2030 timeline. Sources are linked in the article.
+- [Will AI end the world before 2030?](https://tejas-mk2.github.io/PIJUSH/writing/ai-before-2030.html) — a research-backed essay about AI risks, expert estimates and what can responsibly be said about the 2030 timeline.
+- [Are we still thinking for ourselves?](https://tejas-mk2.github.io/PIJUSH/writing/thinking-for-ourselves.html) — an evidence-led essay about generative AI, learning, critical thinking and independent judgement.
+
+Sources are linked directly in each article.
 
 ## Implementation
 
@@ -18,7 +21,7 @@ https://tejas-mk2.github.io/PIJUSH/
 - No JavaScript, framework, build step, animation library, analytics or tracking
 - White and charcoal monochrome palette
 - Narrow reading column and understated typography
-- Long-form article uses the same visual system as the homepage
+- Long-form articles use the same visual system as the homepage
 - Reduced-motion and keyboard-focus support
 
 ## Preview locally
