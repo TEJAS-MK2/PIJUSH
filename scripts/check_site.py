@@ -66,8 +66,16 @@ for required in ("index.html", "styles.css", "404.html", "robots.txt", "sitemap.
     if not (ROOT / required).is_file():
         errors.append(f"{required}: missing")
 
+html = (ROOT / "index.html").read_text(encoding="utf-8")
+for required_text in ('class="index-grid"', "Building", "Projects", "Writing", "Now", "mailto:"):
+    if required_text not in html:
+        errors.append(f"index.html: missing Paco-style content element: {required_text}")
+for removed in ("script.js", "assets"):
+    if (ROOT / removed).exists():
+        errors.append(f"obsolete asset remains: {removed}")
+
 if errors:
     print("\n".join(f"FAIL: {item}" for item in errors))
     sys.exit(1)
 
-print("PASS: page metadata, landmarks, unique IDs, in-page links, image alt text, safe external links and local assets")
+print("PASS: document metadata, landmarks, links, responsive text index, accessibility and obsolete-asset checks")

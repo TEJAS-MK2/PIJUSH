@@ -1,28 +1,29 @@
 # PIJUSH
 
-Personal portfolio for **Pijush Chakraborty**.
+Personal website of Pijush Chakraborty.
 
-A deliberately lightweight, text-first portfolio inspired by the clarity and restraint of paco.me. Built with semantic HTML and a small responsive CSS stylesheet. No framework, build step, client-side JavaScript, animation library or tracking scripts.
+A minimal, text-first personal homepage inspired by the editorial restraint of Paco Coursey's personal site. The design uses a narrow reading column, understated typography, a three-column index for building/projects/writing, and a short Now section.
 
-## Live website
+## Live site
 
 https://tejas-mk2.github.io/PIJUSH/
 
-## Selected projects
+## Implementation
 
-- [Modern Calculator](https://github.com/TEJAS-MK2/Calculator)
-- [Kolkata Puja Guide](https://github.com/TEJAS-MK2/KOLKATA)
-- [ANIMATION](https://github.com/TEJAS-MK2/ANIMATION)
+- Semantic HTML and responsive CSS
+- No JavaScript, framework, build step, animation library, analytics or tracking
+- White and charcoal monochrome palette
+- Text-only project index with direct links
+- Mobile-friendly horizontal project index
+- Reduced-motion and keyboard-focus support
 
-## Local preview
-
-No installation or build step is required.
+## Preview locally
 
 ```bash
 python3 -m http.server 4173
 ```
 
-Open http://127.0.0.1:4173/ in a browser.
+Open http://127.0.0.1:4173/.
 
 ## Quality checks
 
