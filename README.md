@@ -2,19 +2,23 @@
 
 Personal website of Pijush Chakraborty.
 
-A minimal, text-first personal homepage inspired by the editorial restraint of Paco Coursey's personal site. The design uses a narrow reading column, understated typography, a three-column index for building/projects/writing, and a short Now section.
+A minimal, text-first personal site inspired by the editorial restraint of Paco Coursey's personal site. The homepage keeps a short introduction, a two-column index for building and writing, a Now section, and direct contact links. Long-form writing lives on the same site.
 
 ## Live site
 
 https://tejas-mk2.github.io/PIJUSH/
+
+## Writing
+
+- [Will AI end the world before 2030?](https://tejas-mk2.github.io/PIJUSH/writing/ai-before-2030.html) — a research-backed essay about AI risks, expert estimates and what can responsibly be said about the 2030 timeline. Sources are linked in the article.
 
 ## Implementation
 
 - Semantic HTML and responsive CSS
 - No JavaScript, framework, build step, animation library, analytics or tracking
 - White and charcoal monochrome palette
-- Text-only project index with direct links
-- Mobile-friendly horizontal project index
+- Narrow reading column and understated typography
+- Long-form article uses the same visual system as the homepage
 - Reduced-motion and keyboard-focus support
 
 ## Preview locally
